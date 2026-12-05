@@ -633,3 +633,63 @@ function resetForm() {
         "Add New Employee";
 
 }
+
+// NAVIGATION
+
+function showSection(sectionId, clickedLink) {
+
+    const sections =
+        document.querySelectorAll(".content-section");
+
+    sections.forEach(function(section) {
+
+        section.classList.add("d-none");
+
+    });
+
+
+    const selectedSection =
+        document.getElementById(sectionId);
+
+    if (selectedSection) {
+        selectedSection.classList.remove("d-none");
+    }
+
+
+    const links =
+        document.querySelectorAll(".sidebar .nav-link");
+
+    links.forEach(function(link) {
+
+        link.classList.remove("active");
+
+    });
+
+
+    if (clickedLink) {
+
+        clickedLink.classList.add("active");
+
+    } else {
+
+        links.forEach(function(link) {
+
+            const onclick = link.getAttribute("onclick") || "";
+
+            if (onclick.includes(sectionId)) {
+                link.classList.add("active");
+            }
+
+        });
+
+    }
+
+
+    if (sectionId === "addEmployee") {
+
+        resetForm();
+
+    }
+
+}
+
