@@ -693,3 +693,21 @@ function showSection(sectionId, clickedLink) {
 
 }
 
+
+
+// INITIALIZE APPLICATION
+
+
+async function initializeApp() {
+
+    loadDepartments();
+
+    loadDesignations();
+
+    await loadEmployees();
+
+}
+
+
+// Run application
+initializeApp();
