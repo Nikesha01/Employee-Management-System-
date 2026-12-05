@@ -125,3 +125,29 @@ function escapeHTML(value) {
         return characters[char];
     });
 }
+
+
+function getEmployeeId(employee) {
+
+    return employee.id ?? employee.employeeId;
+}
+
+
+function getDepartmentName(id) {
+
+    const department = departmentOptions.find(function(item) {
+        return String(item.id) === String(id);
+    });
+
+    return department ? department.name : "-";
+}
+
+
+function getDesignationName(id) {
+
+    const designation = designationOptions.find(function(item) {
+        return String(item.id) === String(id);
+    });
+
+    return designation ? designation.name : "-";
+}
