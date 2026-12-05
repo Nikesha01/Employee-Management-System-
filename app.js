@@ -327,3 +327,34 @@ function displayEmployees(employeeList) {
 
     });
 }
+
+// DASHBOARD
+
+
+function updateDashboard() {
+
+    const totalEmployees =
+        document.getElementById("totalEmployees");
+
+    if (totalEmployees) {
+        totalEmployees.textContent = employees.length;
+    }
+
+
+    const permanentCount = employees.filter(function(employee) {
+
+        return employee.employeeType === "Permanent";
+
+    }).length;
+
+
+    const permanentElement =
+        document.getElementById("permanentEmployees");
+
+    if (permanentElement) {
+        permanentElement.textContent = permanentCount;
+    }
+
+
+    displayRecentEmployees();
+}
