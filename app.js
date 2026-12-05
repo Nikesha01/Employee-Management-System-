@@ -557,3 +557,34 @@ async function editEmployee(id) {
 
     }
 }
+
+
+// DELETE EMPLOYEE
+async function deleteEmployee(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this employee?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+
+    try {
+
+        await apiDelete(id);
+
+        alert("Employee deleted successfully!");
+
+        await loadEmployees();
+
+    } catch (error) {
+
+        console.error("Delete Error:", error);
+
+        alert("Unable to delete employee.");
+
+    }
+
+}
