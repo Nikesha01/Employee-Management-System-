@@ -618,3 +618,18 @@ document.getElementById("searchInput")
         displayEmployees(filteredEmployees);
 
     });
+
+
+// RESET FORM
+
+
+function resetForm() {
+
+    document.getElementById("employeeForm").reset();
+
+    document.getElementById("employeeId").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Add New Employee";
+
+}
