@@ -407,3 +407,153 @@ function displayRecentEmployees() {
 
     });
 }
+
+// ADD / UPDATE EMPLOYEE
+
+document.getElementById("employeeForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const id =
+            document.getElementById("employeeId").value;
+
+
+        const employee = {
+
+            fullName:
+                document.getElementById("fullName").value.trim(),
+
+            email:
+                document.getElementById("email").value.trim(),
+
+            phone:
+                document.getElementById("phone").value.trim(),
+
+            gender:
+                document.getElementById("gender").value,
+
+            dateOfJoining:
+                document.getElementById("dateOfJoining").value || null,
+
+            departmentId:
+                document.getElementById("departmentId").value
+                    ? Number(document.getElementById("departmentId").value)
+                    : null,
+
+            designationId:
+                document.getElementById("designationId").value
+                    ? Number(document.getElementById("designationId").value)
+                    : null,
+
+            employeeType:
+                document.getElementById("employeeType").value,
+
+            salary:
+                document.getElementById("salary").value
+                    ? Number(document.getElementById("salary").value)
+                    : null
+        };
+
+
+        try {
+
+            if (id) {
+
+                await apiPut(id, employee);
+
+                alert("Employee updated successfully!");
+
+            } else {
+
+                await apiPost(employee);
+
+                alert("Employee added successfully!");
+
+            }
+
+
+            resetForm();
+
+            await loadEmployees();
+
+            showSection("employees");
+
+
+        } catch (error) {
+
+            console.error("Save Error:", error);
+
+            alert("Unable to save employee. Please check the API and API key.");
+
+        }
+
+    });
+
+
+// EDIT EMPLOYEE
+
+
+async function editEmployee(id) {
+
+    try {
+
+        const data = await apiGet("/" + encodeURIComponent(id));
+
+        let employee = data.data ?? data.result ?? data;
+
+        if (Array.isArray(employee)) {
+            employee = employee[0];
+        }
+
+        if (!employee || typeof employee !== "object") {
+            throw new Error("Employee not found");
+        }
+
+        // First open the form
+        showSection("addEmployee");
+
+        // Then fill employee details
+        document.getElementById("employeeId").value =
+            getEmployeeId(employee) ?? id;
+
+        document.getElementById("fullName").value =
+            employee.fullName ?? "";
+
+        document.getElementById("email").value =
+            employee.email ?? "";
+
+        document.getElementById("phone").value =
+            employee.phone ?? "";
+
+        document.getElementById("gender").value =
+            employee.gender ?? "";
+
+        document.getElementById("dateOfJoining").value =
+            employee.dateOfJoining
+                ? employee.dateOfJoining.substring(0, 10)
+                : "";
+
+        document.getElementById("employeeType").value =
+            employee.employeeType ?? "";
+
+        document.getElementById("salary").value =
+            employee.salary ?? "";
+
+        document.getElementById("departmentId").value =
+            employee.departmentId ?? "";
+
+        document.getElementById("designationId").value =
+            employee.designationId ?? "";
+
+        document.getElementById("formTitle").textContent =
+            "Update Employee";
+
+    } catch (error) {
+
+        console.error("Edit Error:", error);
+
+        alert("Unable to get employee details.");
+
+    }
+}
