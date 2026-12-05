@@ -151,3 +151,96 @@ function getDesignationName(id) {
 
     return designation ? designation.name : "-";
 }
+
+
+// LOAD DEPARTMENTS
+
+
+function loadDepartments() {
+
+    const select = document.getElementById("departmentId");
+
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Department</option>';
+
+    departmentOptions.forEach(function(department) {
+
+        select.innerHTML += `
+            <option value="${department.id}">
+                ${department.name}
+            </option>
+        `;
+    });
+
+    const total = document.getElementById("totalDepartments");
+
+    if (total) {
+        total.textContent = departmentOptions.length;
+    }
+}
+
+
+// LOAD DESIGNATIONS
+
+function loadDesignations() {
+
+    const select = document.getElementById("designationId");
+
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Designation</option>';
+
+    designationOptions.forEach(function(designation) {
+
+        select.innerHTML += `
+            <option value="${designation.id}">
+                ${designation.name}
+            </option>
+        `;
+    });
+}
+
+
+// LOAD EMPLOYEES
+
+
+async function loadEmployees() {
+
+    const table = document.getElementById("employeeTable");
+
+    if (table) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center">
+                    Loading employees...
+                </td>
+            </tr>
+        `;
+    }
+
+    try {
+
+        const data = await apiGet();
+
+        employees = getArray(data);
+
+        displayEmployees(employees);
+
+        updateDashboard();
+
+    } catch (error) {
+
+        console.error("Employee Error:", error);
+
+        if (table) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center text-danger">
+                        Unable to load employees. Check API connection.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+}
