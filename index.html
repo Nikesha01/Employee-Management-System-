@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="bi bi-people-fill"></i>
+                <span>EMPLOYEE PRO</span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#" class="nav-link active" onclick="showSection('dashboard', this)">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-link" onclick="showSection('employees', this)">
+                <i class="bi bi-people"></i>
+                Employees
+            </a>
+
+            <a href="#" class="nav-link" onclick="showSection('addEmployee', this)">
+                <i class="bi bi-person-plus"></i>
+                Add Employee
+            </a>
+
+            <div class="sidebar-footer">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navbar -->
+            <nav class="topbar">
+
+                <div>
+                    <h5>Employee Management</h5>
+                    <small>Manage your employees easily</small>
+                </div>
+
+                <div class="admin-profile">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Admin</span>
+                </div>
+
+            </nav>
+
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Dashboard</h3>
+                        <p>Welcome to Employee Management System</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="showSection('addEmployee')">
+                        <i class="bi bi-plus-lg"></i> Add Employee
+                    </button>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="row g-4 mb-4">
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Employees</p>
+                                <h3 id="totalEmployees">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="bi bi-building"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Departments</p>
+                                <h3 id="totalDepartments">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+
+                            <div>
+                                <p>Permanent Employees</p>
+                                <h3 id="permanentEmployees">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Employees -->
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <h5>Recent Employees</h5>
+
+                        <button class="btn btn-outline-primary btn-sm"
+                            onclick="showSection('employees')">
+                            View All
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Employee Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Employee Type</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentEmployeeTable">
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        No employees available
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Employee List Section -->
+            <section id="employees" class="content-section d-none">
+
+                <div class="page-heading">
+                    <div>
+                        <h3>Employees</h3>
+                        <p>View and manage all employees</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="showSection('addEmployee')">
+                        <i class="bi bi-plus-lg"></i> Add Employee
+                    </button>
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <h5>Employee List</h5>
+
+                        <input type="text"
+                            id="searchInput"
+                            class="form-control search-input"
+                            placeholder="Search employees...">
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Department</th>
+                                    <th>Employee Type</th>
+                                    <th>Salary</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="employeeTable">
+
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        Loading employees...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add / Edit Employee Section -->
+            <section id="addEmployee" class="content-section d-none">
+
+                <div class="page-heading">
+                    <div>
+                        <h3 id="formTitle">Add New Employee</h3>
+                        <p>Enter employee information below</p>
+                    </div>
+                </div>
+
+
+                <div class="content-card form-card">
+
+                    <form id="employeeForm">
+
+                        <input type="hidden" id="employeeId">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+
+                                <input type="text"
+                                    class="form-control"
+                                    id="fullName"
+                                    maxlength="150"
+                                    required>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email *</label>
+
+                                <input type="email"
+                                    class="form-control"
+                                    id="email"
+                                    required>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+
+                                <input type="text"
+                                    class="form-control"
+                                    id="phone"
+                                    maxlength="10"
+                                    pattern="[0-9]{10}"
+                                    placeholder="10 digit phone number">
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Gender</label>
+
+                                <select class="form-select" id="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Joining</label>
+
+                                <input type="date"
+                                    class="form-control"
+                                    id="dateOfJoining">
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+
+                                <select class="form-select" id="departmentId">
+                                    <option value="">Select Department</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Designation</label>
+
+                                <select class="form-select" id="designationId">
+                                    <option value="">Select Designation</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Employee Type</label>
+
+                                <select class="form-select" id="employeeType">
+                                    <option value="">Select Employee Type</option>
+                                    <option value="Permanent">Permanent</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Part-time">Part-time</option>
+                                </select>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Monthly Salary</label>
+
+                                <input type="number"
+                                    class="form-control"
+                                    id="salary"
+                                    min="0"
+                                    step="0.01">
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-buttons mt-4">
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg"></i>
+                                Save Employee
+                            </button>
+
+                            <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="resetForm()">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>
