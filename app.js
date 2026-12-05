@@ -588,3 +588,33 @@ async function deleteEmployee(id) {
     }
 
 }
+
+
+// SEARCH EMPLOYEES
+
+document.getElementById("searchInput")
+    .addEventListener("input", function() {
+
+        const searchValue = this.value.toLowerCase();
+
+        const filteredEmployees = employees.filter(function(employee) {
+
+            const name =
+                (employee.fullName ?? "").toLowerCase();
+
+            const email =
+                (employee.email ?? "").toLowerCase();
+
+            const phone =
+                (employee.phone ?? "").toLowerCase();
+
+
+            return name.includes(searchValue) ||
+                   email.includes(searchValue) ||
+                   phone.includes(searchValue);
+
+        });
+
+        displayEmployees(filteredEmployees);
+
+    });
