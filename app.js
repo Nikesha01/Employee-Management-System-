@@ -244,3 +244,86 @@ async function loadEmployees() {
         }
     }
 }
+
+
+// DISPLAY EMPLOYEES
+
+
+function displayEmployees(employeeList) {
+
+    const table = document.getElementById("employeeTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    if (employeeList.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center">
+                    No employees found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    employeeList.forEach(function(employee) {
+
+        const id = getEmployeeId(employee);
+
+        const name = employee.fullName ?? "";
+        const email = employee.email ?? "";
+        const phone = employee.phone ?? "";
+        const salary = employee.salary ?? 0;
+
+        const department =
+            getDepartmentName(employee.departmentId);
+
+        const employeeType =
+            employee.employeeType ?? "-";
+
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(id)}</td>
+
+            <td>
+                <strong>${escapeHTML(name)}</strong>
+            </td>
+
+            <td>${escapeHTML(email)}</td>
+
+            <td>${escapeHTML(phone || "-")}</td>
+
+            <td>${escapeHTML(department)}</td>
+
+            <td>${escapeHTML(employeeType)}</td>
+
+            <td>
+                Rs. ${Number(salary).toLocaleString("en-US")}
+            </td>
+
+            <td>
+                <button class="action-btn edit-btn"
+                    onclick="editEmployee('${escapeHTML(id)}')"
+                    title="Edit">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <button class="action-btn delete-btn"
+                    onclick="deleteEmployee('${escapeHTML(id)}')"
+                    title="Delete">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </td>
+        `;
+
+        table.appendChild(row);
+
+    });
+}
