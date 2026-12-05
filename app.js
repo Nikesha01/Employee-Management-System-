@@ -88,3 +88,40 @@ async function apiDelete(id) {
         throw new Error("Unable to delete employee");
     }
 }
+
+// HELPER FUNCTIONS
+
+
+function getArray(data) {
+
+    if (Array.isArray(data)) {
+        return data;
+    }
+
+    if (data && Array.isArray(data.data)) {
+        return data.data;
+    }
+
+    if (data && Array.isArray(data.result)) {
+        return data.result;
+    }
+
+    return [];
+}
+
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return characters[char];
+    });
+}
