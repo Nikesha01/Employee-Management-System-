@@ -358,3 +358,52 @@ function updateDashboard() {
 
     displayRecentEmployees();
 }
+
+
+// RECENT EMPLOYEES
+
+function displayRecentEmployees() {
+
+    const table =
+        document.getElementById("recentEmployeeTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    const recentEmployees = employees.slice(0, 5);
+
+    if (recentEmployees.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center">
+                    No employees available
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    recentEmployees.forEach(function(employee) {
+
+        table.innerHTML += `
+            <tr>
+                <td>
+                    <strong>
+                        ${escapeHTML(employee.fullName)}
+                    </strong>
+                </td>
+
+                <td>${escapeHTML(employee.email)}</td>
+
+                <td>${escapeHTML(employee.phone || "-")}</td>
+
+                <td>${escapeHTML(employee.employeeType || "-")}</td>
+            </tr>
+        `;
+
+    });
+}
